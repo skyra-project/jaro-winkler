@@ -22,6 +22,17 @@ describe('jaro-winkler', () => {
 		expect(approxEql(jaroWinkler('aaa', 'abcd'), 0.575)).toBe(true);
 	});
 
+	test('should only match characters within the Jaro window', () => {
+		expect(jaroWinkler('ab', 'ba')).toBe(0);
+		expect(jaroWinkler('abcd', 'cdab')).toBe(0);
+		expect(approxEql(jaroWinkler('abcd', 'bacd'), 11 / 12)).toBe(true);
+	});
+
+	test('should limit the prefix bonus to four matching characters', () => {
+		expect(approxEql(jaroWinkler('abcde', 'abcdx'), 0.92)).toBe(true);
+		expect(approxEql(jaroWinkler('prefixlong', 'prefixlung'), 0.96)).toBe(true);
+	});
+
 	test('should handle transpositions', () => {
 		expect(approxEql(jaroWinkler('MARTHA', 'MARHTA'), 0.96111)).toBe(true);
 	});
