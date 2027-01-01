@@ -61,7 +61,7 @@ export function jaroWinkler(stringCompare: CharArrayResolvable, stringCompareWit
  * @returns The number of matching characters between `a1` and `a2`.
  */
 function getMatching(a1: CharArray, a2: CharArray, matches1: Uint8Array, matches2: Uint8Array) {
-	const matchWindow = Math.floor(Math.max(a1.length, a2.length) / 2);
+	const matchWindow = Math.max(0, Math.floor(Math.max(a1.length, a2.length) / 2) - 1);
 
 	let matches = 0;
 	let index1 = 0;
@@ -131,12 +131,11 @@ function getTranspositions(a1: CharArray, a2: CharArray, matches1: Uint8Array, m
  * @param a2 The second string to compare
  */
 function getPrefix(a1: CharArray, a2: CharArray) {
-	const prefixLimit = 4;
-	let p = 0;
+	const prefixLimit = Math.min(4, a1.length, a2.length);
 
-	for (; p < prefixLimit; p++) {
+	for (let p = 0; p < prefixLimit; p++) {
 		if (a1[p] !== a2[p]) return p;
 	}
 
-	return ++p;
+	return prefixLimit;
 }
